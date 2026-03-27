@@ -5,8 +5,11 @@ export const REQUEST_SCENARIOS: RequestScenario[] = [
     id: "simple_qa",
     name: "Simple Question Answering",
     category: "Direct reasoning",
+    difficulty: "simple",
     summary: "Routes a simple request through planning, reasoning, and response composition.",
+    longDescription: "This is the simplest path through OpenClaw. A single user question enters the system, gets parsed, passes safety checks, and flows through the reasoning engine to produce a direct answer. No tools are needed — just pure reasoning from the model.",
     requestTemplate: "What is OpenClaw and what problem does it solve?",
+    expectedOutput: "A clear, concise explanation of OpenClaw's purpose and the problems it solves in AI agent orchestration.",
     steps: [
       {
         id: "qa-1",
@@ -135,8 +138,11 @@ export const REQUEST_SCENARIOS: RequestScenario[] = [
     id: "tool_request",
     name: "Tool-Using Request",
     category: "Tool orchestration",
+    difficulty: "intermediate",
     summary: "Runs a request that requires external tool execution before response generation.",
+    longDescription: "When the AI needs real-time data, it can't just reason — it must call external tools. This scenario shows how OpenClaw's orchestrator coordinates tool invocation, waits for results, integrates them into the reasoning pipeline, and validates the output before delivering it.",
     requestTemplate: "Find the latest deployment status and summarize blockers.",
+    expectedOutput: "A deployment status summary with identified blockers, sourced from live tool data.",
     steps: [
       {
         id: "tool-1",
@@ -274,8 +280,11 @@ export const REQUEST_SCENARIOS: RequestScenario[] = [
     id: "multi_step",
     name: "Multi-Step Planning Request",
     category: "Complex orchestration",
+    difficulty: "complex",
     summary: "Demonstrates iterative planning, context updates, and multi-pass reasoning.",
+    longDescription: "Complex tasks require multiple reasoning passes. The planner builds a phased execution graph, the model reasons in stages, tools validate assumptions, and the system iterates until a robust plan emerges. This showcases OpenClaw's ability to handle dynamic, multi-agent collaboration.",
     requestTemplate: "Plan a phased migration and include risks, dependencies, and validation checkpoints.",
+    expectedOutput: "A phased migration plan with risk assessments, dependency maps, rollback checkpoints, and validation criteria.",
     steps: [
       {
         id: "multi-1",
@@ -412,8 +421,11 @@ export const REQUEST_SCENARIOS: RequestScenario[] = [
     id: "failure_retry",
     name: "Failure / Retry Scenario",
     category: "Resilience",
+    difficulty: "intermediate",
     summary: "Shows transient tool failure, retry orchestration, recovery, and successful completion.",
+    longDescription: "Real systems fail. This scenario demonstrates OpenClaw's resilience: when a tool call times out, the orchestrator evaluates retry budgets, generates fallback arguments, retries with backoff, and recovers transparently — all while maintaining state and telemetry.",
     requestTemplate: "Query incident diagnostics and summarize impact status.",
+    expectedOutput: "An incident impact summary with transparent recovery notes indicating the retry that occurred.",
     steps: [
       {
         id: "fail-1",

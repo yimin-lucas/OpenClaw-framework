@@ -9,17 +9,19 @@ export type ModuleRuntimeStatus =
 
 export type FlowType = "data" | "control" | "state";
 
+export type ViewLayer = "high-level" | "detailed";
+
 export interface ArchitectureModule {
   id: string;
   name: string;
   purpose: string;
+  shortDescription: string;
   inputs: string[];
   outputs: string[];
   failurePoints: string[];
-  position: {
-    x: number;
-    y: number;
-  };
+  category: "core" | "support" | "observability";
+  icon: string;
+  position: { x: number; y: number };
 }
 
 export interface ArchitectureEdge {
@@ -58,9 +60,31 @@ export interface RequestScenario {
   id: string;
   name: string;
   category: string;
+  difficulty: "simple" | "intermediate" | "complex";
   summary: string;
+  longDescription: string;
   requestTemplate: string;
+  expectedOutput: string;
   steps: SimulationStep[];
+}
+
+export interface UseCase {
+  id: string;
+  title: string;
+  industry: string;
+  icon: string;
+  summary: string;
+  businessWorkflow: string[];
+  architectureMapping: { step: string; modules: string[] }[];
+  sampleOutput: string;
+}
+
+export interface GuidedStep {
+  id: string;
+  title: string;
+  content: string;
+  highlightModules: string[];
+  tip: string;
 }
 
 export interface TimelineEntry {
@@ -77,3 +101,5 @@ export interface SimulationSnapshot {
   activeFlows: FlowTransition[];
   latestNotes: Record<string, string>;
 }
+
+export type PageId = "home" | "explorer" | "scenarios" | "usecases" | "learn";

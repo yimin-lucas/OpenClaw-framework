@@ -23,6 +23,7 @@ interface ArchitectureGraphProps {
   selectedModuleId: string | null;
   activeFlows: FlowTransition[];
   onSelectModule: (moduleId: string) => void;
+  onHoverModule?: (moduleId: string | null) => void;
 }
 
 const flowColors: Record<string, string> = {
@@ -39,6 +40,7 @@ const ArchitectureGraph = ({
   selectedModuleId,
   activeFlows,
   onSelectModule,
+  onHoverModule,
 }: ArchitectureGraphProps) => {
   const nodeTypes = useMemo(() => ({ moduleNode: ModuleNode }), []);
 
@@ -110,6 +112,8 @@ const ArchitectureGraph = ({
         fitView
         fitViewOptions={{ padding: 0.2 }}
         onNodeClick={(_, node) => onSelectModule(node.id)}
+        onNodeMouseEnter={(_, node) => onHoverModule?.(node.id)}
+        onNodeMouseLeave={() => onHoverModule?.(null)}
         nodesDraggable={false}
         nodesConnectable={false}
         elementsSelectable

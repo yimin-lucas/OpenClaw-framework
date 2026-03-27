@@ -9,6 +9,10 @@ tools/node/
 tools/git/
 archives/
 
+# GitHub CLI (local install)
+ghcli/
+gh_*.zip
+
 # local caches and metadata
 *.tsbuildinfo
 npm-debug.log*
